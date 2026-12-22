@@ -1,19 +1,23 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101218">
+
 <title>Floating PSP</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     min-height: 100vh;
     background: #101218;
-    color: white;
+    color: #ffffff;
     font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
@@ -27,55 +31,79 @@ body {
     text-align: center;
 }
 
-.logo { font-size: 48px; }
+.logo {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
 
-h1 { font-size: 28px; }
+h1 {
+    font-size: 28px;
+    margin: 0 0 15px;
+}
 
 p {
     color: #9297a5;
+    font-size: 14px;
     margin-bottom: 35px;
 }
 
 button {
     width: 100%;
     padding: 18px;
-    border: 0;
+    border: none;
     border-radius: 12px;
     background: #2878ff;
     color: white;
     font-size: 16px;
     font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
 }
 
 .status {
-    color: #9297a5;
     margin-top: 20px;
     font-size: 13px;
+    color: #9297a5;
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
+
     <div class="logo">🎮</div>
+
     <h1>Floating PSP</h1>
+
     <p>Play your PSP games in HyperDroid.</p>
 
     <button onclick="openPPSSPP()">
         OPEN PPSSPP
     </button>
 
-    <div class="status" id="status">Ready</div>
+    <div class="status" id="status">
+        Ready
+    </div>
+
 </div>
 
 <script>
+
 function openPPSSPP() {
+
     document.getElementById("status").textContent =
-        "Launching PPSSPP...";
+        "Opening PPSSPP...";
 
     window.location.href =
-    "intent://#Intent;action=android.intent.action.VIEW;component=org.ppsspp.ppsspp/org.ppsspp.ppsspp.PpssppActivity;end";
+    "intent://launch/#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=org.ppsspp.ppsspp;end";
+
 }
+
 </script>
+
 </body>
 </html>
