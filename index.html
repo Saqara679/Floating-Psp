@@ -88,16 +88,11 @@ button:active {
 
 <script>
 function openPPSSPP() {
-    const status = document.getElementById("status");
+    document.getElementById("status").textContent =
+        "Opening PPSSPP...";
 
-    status.textContent = "Opening PPSSPP...";
-
-    window.location.href = "ppsspp://";
- 
-    setTimeout(() => {
-        status.textContent =
-            "If PPSSPP didn't open, check app compatibility.";
-    }, 2000);
+    window.location.href =
+        "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=org.ppsspp.ppsspp;end";
 }
 </script>
 
